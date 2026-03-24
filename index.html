@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة تكلفة الطباعة | فكرة للدعاية والاعلان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== الهوية البصرية - أسلوب كريستالي ذهبي ========== */
+        :root {
+            /* التدرج الذهبي */
+            --gold-light: #fdf6e3;
+            --gold: #d4a853;
+            --gold-dark: #b8860b;
+            --gold-deep: #996515;
+            --champagne: #f7e7ce;
+
+            /* ألوان رئيسية */
+            --primary: #d4a853;
+            --primary-dark: #b8860b;
+            --primary-light: #f0d78c;
+            --accent: #c9a227;
+
+            /* ألوان الحالة */
+            --success: #059669;
+            --error: #dc2626;
+            --warning: #d97706;
+
+            /* خلفية كريستالية متدرجة */
+            --bg-gradient-start: #2c1810;
+            --bg-gradient-mid: #4a3728;
+            --bg-gradient-end: #1a120b;
+            --card-bg: rgba(255, 251, 243, 0.95);
+            --card-bg-subtle: rgba(253, 246, 227, 0.6);
+
+            /* ألوان النص */
+            --text: #2c1810;
+            --text-secondary: #4a3728;
+            --text-muted: #6b5344;
+
+            /* حدود كريستالية */
+            --border: rgba(212, 168, 83, 0.3);
+            --border-focus: rgba(212, 168, 83, 0.5);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+            /* المسافات (Spacing) */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 2.5rem;
+
+            /* أحجام الخطوط */
+            --text-xs: 0.8rem;
+            --text-sm: 0.9rem;
+            --text-base: 1rem;
+            --text-lg: 1.1rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.75rem;
+
+            /* الوزن والنعومة */
+            --font-normal: 400;
+            --font-medium: 500;
+            --font-semibold: 600;
+            --font-bold: 700;
+
+            /* الزوايا الدائرية */
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+
+            /* الخطوط */
+            --font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+
+            /* تنظيم المحتوى - الشبكة */
+            --grid-gap: var(--space-lg);
+            --breakpoint-sm: 480px;
+            --breakpoint-md: 640px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-weight: var(--font-normal);
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 50%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: var(--space-xl) var(--space-md);
+            color: var(--text);
+        }
+
+        /* ========== التصميم الأفقي الاحترافي - Wizard ========== */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.1) inset;
+            padding: var(--space-xl);
+            margin-bottom: var(--space-lg);
+        }
+
+        /* ========== الشعار البطل - بأسلوب كريستالي ========== */
+        .brand-hero {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            padding: var(--space-xl) 0;
+        }
+
+        .brand-logo-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto var(--space-lg);
+            padding: var(--space-xl);
+            background: linear-gradient(145deg, rgba(255,251,243,0.95) 0%, rgba(253,246,227,0.85) 30%, rgba(247,231,206,0.9) 70%, rgba(255,251,243,0.95) 100%);
+            border: 1px solid rgba(212,168,83,0.5);
+            border-radius: 28px;
+            box-shadow: 0 8px 32px rgba(184,134,11,0.25), 0 0 60px rgba(212,168,83,0.12), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(184,134,11,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-logo-wrap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+        }
+
+        .brand-logo {
+            width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: var(--text-xl);
+            font-weight: var(--font-bold);
+            color: var(--gold-dark);
+            background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-tagline {
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            margin-top: var(--space-xs);
+        }
+
+        /* ========== مؤشر الخطوات الأفقي ========== */
+        .wizard-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-xl);
+            padding: 0 var(--space-md);
+            position: relative;
+        }
+
+        .wizard-steps::before {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .wizard-step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wizard-step-num {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background: var(--card-bg-subtle);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: var(--font-bold);
+            font-size: var(--text-sm);
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .wizard-step-item.completed .wizard-step-num {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .wizard-step-item.active .wizard-step-num {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 4px var(--border-focus);
+        }
+
+        .wizard-step-label {
+            font-size: var(--text-xs);
+            font-weight: var(--font-medium);
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .wizard-step-item.active .wizard-step-label {
+            color: var(--primary-dark);
+        }
+
+        /* محتوى الخطوات */
+        .wizard-content {
+            min-height: 220px;
+            padding: var(--space-lg) 0;
+        }
+
+        .wizard-panel {
+            display: none;
+        }
+
+        .wizard-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* أزرار التنقل */
+        .wizard-nav {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: space-between;
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--border);
+        }
+
+        .wizard-nav > div {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: space-between;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .wizard-nav .btn {
+            flex: 1;
+            max-width: 180px;
+            margin-top: 0;
+        }
+
+        .wizard-nav .btn-secondary {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .wizard-nav .btn-secondary:hover {
+            background: var(--card-bg-subtle);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .wizard-nav .btn-single {
+            max-width: 100%;
+        }
+
+        /* ========== التسلسل الهرمي ========== */
+        h1 {
+            font-size: var(--text-3xl);
+            font-weight: var(--font-bold);
+            margin-bottom: var(--space-sm);
+            color: var(--text);
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-xl);
+        }
+
+        .section-title {
+            font-size: var(--text-base);
+            font-weight: var(--font-semibold);
+            color: var(--text-secondary);
+            margin: 0 0 var(--space-md) 0;
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 1em;
+            background: var(--primary);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .section {
+            margin-bottom: var(--space-xl);
+        }
+
+        .section:last-of-type {
+            margin-bottom: 0;
+        }
+
+        /* شبكة لعرض حقولين جنباً لجنب على الشاشات الكبيرة */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--grid-gap);
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-grid .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        /* على الشاشات المتوسطة: عرض وطول / سعر وعملة في صف واحد */
+        @media (min-width: 400px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: var(--font-semibold);
+            margin-bottom: var(--space-xs);
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+
+        /* ========== تحسين تجربة المستخدم (UX) ========== */
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: var(--space-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-base);
+            font-family: var(--font-family);
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        input[type="number"]:hover,
+        select:hover {
+            border-color: var(--primary-light);
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--border-focus);
+        }
+
+        input[type="number"]::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* نص مساعد أسفل الحقول */
+        .input-hint {
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+            margin-top: var(--space-xs);
+        }
+
+        .unit {
+            color: var(--text-muted);
+            font-size: var(--text-xs);
+            margin-right: var(--space-xs);
+        }
+
+        .options-row {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .checkbox-group {
+            padding: var(--space-sm) 0;
+        }
+
+        .checkbox-group:hover label {
+            color: var(--text-secondary);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-group input[type="checkbox"]:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: var(--font-medium);
+            cursor: pointer;
+            font-size: var(--text-sm);
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            font-size: var(--text-base);
+            font-weight: var(--font-semibold);
+            font-family: var(--font-family);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-primary:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--border-focus);
+        }
+
+        /* مؤشر النجاح عند الحساب */
+        .btn-primary.calculated {
+            animation: btn-pulse 0.5s ease-out;
+        }
+
+        @keyframes btn-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 168, 83, 0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(212, 168, 83, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 168, 83, 0); }
+        }
+
+        .results {
+            display: none;
+            margin-top: var(--space-xl);
+            padding-top: var(--space-xl);
+            border-top: 1px solid var(--border);
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results .section-title {
+            margin-bottom: var(--space-md);
+            color: var(--primary);
+        }
+
+        .results-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: var(--text-muted);
+            font-size: var(--text-lg);
+        }
+
+        .result-value {
+            font-weight: var(--font-bold);
+            font-size: var(--text-lg);
+            color: var(--success);
+        }
+
+        .result-value.price {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: var(--error);
+            padding: var(--space-md);
+            border-radius: var(--radius-sm);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-md);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .error-hint {
+            font-size: var(--text-xs);
+            opacity: 0.9;
+            margin-top: var(--space-xs);
+        }
+
+        .input-error {
+            border-color: var(--error) !important;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2) !important;
+        }
+
+        .input-error.shake {
+            animation: input-shake 0.4s ease-out;
+        }
+
+        @keyframes input-shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-4px); }
+            40% { transform: translateX(4px); }
+            60% { transform: translateX(-2px); }
+            80% { transform: translateX(2px); }
+        }
+
+        /* شاشات كبيرة: توسيع الحاوية */
+        @media (min-width: var(--breakpoint-md)) {
+            .container {
+                max-width: 800px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .wizard-step-label {
+                font-size: 0.7rem;
+            }
+
+            .wizard-step-num {
+                width: 2rem;
+                height: 2rem;
+                font-size: var(--text-xs);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: var(--space-md) var(--space-sm);
+            }
+
+            .card {
+                padding: var(--space-lg);
+            }
+
+            h1 {
+                font-size: var(--text-xl);
+            }
+
+            .brand-logo-wrap {
+                width: 130px;
+                height: 130px;
+                padding: var(--space-lg);
+                border-radius: 22px;
+            }
+
+            .brand-name {
+                font-size: var(--text-lg);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <header class="brand-hero">
+                <div class="brand-logo-wrap">
+                    <div class="brand-logo">
+                        <img src="logo.svg" alt="شعار فكرة للدعاية والاعلان">
+                    </div>
+                </div>
+                <div class="brand-name">فكرة للدعاية والاعلان</div>
+                <div class="brand-tagline">Fikra for Advertising & Publicity</div>
+            </header>
+            <h1 style="margin-bottom:0.25rem;">حاسبة تكلفة الطباعة</h1>
+            <p class="subtitle" style="margin-bottom:var(--space-lg);">خطوة بخطوة — أدخل المقاس ثم السعر واحصل على التكلفة</p>
+
+            <div id="errorMessage" class="error-message" role="alert" aria-live="polite">
+                <span id="errorText"></span>
+                <span class="error-hint" style="display:none;">— اضغط Esc لإخفاء الرسالة</span>
+            </div>
+
+            <!-- مؤشر الخطوات -->
+            <div class="wizard-steps">
+                <div class="wizard-step-item active" data-step="1">
+                    <span class="wizard-step-num">1</span>
+                    <span class="wizard-step-label">المقاس</span>
+                </div>
+                <div class="wizard-step-item" data-step="2">
+                    <span class="wizard-step-num">2</span>
+                    <span class="wizard-step-label">السعر</span>
+                </div>
+                <div class="wizard-step-item" data-step="3">
+                    <span class="wizard-step-num">3</span>
+                    <span class="wizard-step-label">الإعدادات</span>
+                </div>
+                <div class="wizard-step-item" data-step="4">
+                    <span class="wizard-step-num">4</span>
+                    <span class="wizard-step-label">النتائج</span>
+                </div>
+            </div>
+
+            <form id="calculatorForm">
+                <div class="wizard-content">
+                    <!-- الخطوة 1: المقاس -->
+                    <div class="wizard-panel active" data-panel="1">
+                        <h2 class="section-title">أبعاد التصميم</h2>
+                        <p class="subtitle" style="margin-bottom:var(--space-lg);">أدخل عرض وطول التصميم بالسنتيمتر</p>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="width">العرض <span class="unit">(سم)</span></label>
+                                <input type="number" id="width" placeholder="مثال: 50" min="0.01" step="0.01" dir="ltr">
+                            </div>
+                            <div class="form-group">
+                                <label for="height">الطول <span class="unit">(سم)</span></label>
+                                <input type="number" id="height" placeholder="مثال: 70" min="0.01" step="0.01" dir="ltr">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 2: السعر -->
+                    <div class="wizard-panel" data-panel="2">
+                        <h2 class="section-title">السعر والعملة</h2>
+                        <p class="subtitle" style="margin-bottom:var(--space-lg);">حدد سعر المتر المربع والعملة</p>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="pricePerMeter">سعر المتر المربع <span class="unit">(م²)</span></label>
+                                <input type="number" id="pricePerMeter" placeholder="مثال: 1000" value="1000" min="0.01" step="0.01" dir="ltr">
+                            </div>
+                            <div class="form-group">
+                                <label for="currency">العملة</label>
+                                <select id="currency">
+                                    <option value="ريال">ريال</option>
+                                    <option value="فرنك">فرنك</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 3: الإعدادات -->
+                    <div class="wizard-panel" data-panel="3">
+                        <h2 class="section-title">الإعدادات</h2>
+                        <p class="subtitle" style="margin-bottom:var(--space-lg);">اختر خيارات الحساب</p>
+                        <div class="options-row">
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="minOneMeter" checked>
+                                <label for="minOneMeter">الحد الأدنى متر واحد</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الخطوة 4: النتائج -->
+                    <div class="wizard-panel" data-panel="4">
+                        <h2 class="section-title">النتائج</h2>
+                        <div class="results-list">
+                            <div class="result-item">
+                                <span class="result-label">المساحة (م²)</span>
+                                <span id="areaResult" class="result-value">—</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">السعر النهائي</span>
+                                <span id="priceResult" class="result-value price">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أزرار التنقل -->
+                <div class="wizard-nav" id="wizardNav">
+                    <div id="navStep1">
+                        <button type="button" class="btn btn-primary" id="btnNext1">التالي ←</button>
+                    </div>
+                    <div id="navStep2" style="display:none;">
+                        <button type="button" class="btn btn-secondary" id="btnPrev2">→ السابق</button>
+                        <button type="button" class="btn btn-primary" id="btnNext2">التالي ←</button>
+                    </div>
+                    <div id="navStep3" style="display:none;">
+                        <button type="button" class="btn btn-secondary" id="btnPrev3">→ السابق</button>
+                        <button type="button" class="btn btn-primary" id="btnCalculate">احسب التكلفة</button>
+                    </div>
+                    <div id="navStep4" style="display:none;">
+                        <button type="button" class="btn btn-primary btn-single" id="btnNewCalc">حساب جديد</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var currentStep = 1;
+            var totalSteps = 4;
+
+            var form = document.getElementById('calculatorForm');
+            var widthInput = document.getElementById('width');
+            var heightInput = document.getElementById('height');
+            var pricePerMeterInput = document.getElementById('pricePerMeter');
+            var currencySelect = document.getElementById('currency');
+            var minOneMeterCheckbox = document.getElementById('minOneMeter');
+            var areaResult = document.getElementById('areaResult');
+            var priceResult = document.getElementById('priceResult');
+            var errorMessage = document.getElementById('errorMessage');
+            var errorText = document.getElementById('errorText');
+            var errorHint = errorMessage ? errorMessage.querySelector('.error-hint') : null;
+
+            var stepItems = document.querySelectorAll('.wizard-step-item');
+            var panels = document.querySelectorAll('.wizard-panel');
+            var navContainers = ['navStep1', 'navStep2', 'navStep3', 'navStep4'];
+
+            function hideError() {
+                if (!errorMessage) return;
+                errorMessage.classList.remove('show');
+                if (errorText) errorText.textContent = '';
+                if (errorHint) errorHint.style.display = 'none';
+                [widthInput, heightInput, pricePerMeterInput].forEach(function(input) {
+                    if (input) input.classList.remove('input-error');
+                });
+            }
+
+            function showError(message, inputsWithError) {
+                if (!errorText) return;
+                errorText.textContent = message;
+                if (errorHint) errorHint.style.display = 'block';
+                errorMessage.classList.add('show');
+                inputsWithError = inputsWithError || [];
+                [widthInput, heightInput, pricePerMeterInput].forEach(function(input) {
+                    if (!input) return;
+                    var isError = inputsWithError.indexOf(input) >= 0;
+                    input.classList.toggle('input-error', isError);
+                    if (isError) {
+                        input.classList.add('shake');
+                        setTimeout(function() { input.classList.remove('shake'); }, 400);
+                    }
+                });
+            }
+
+            function focusFirstError(inputsWithError) {
+                if (inputsWithError && inputsWithError.length > 0 && inputsWithError[0].focus) {
+                    inputsWithError[0].focus();
+                }
+            }
+
+            function validateStep1() {
+                hideError();
+                var width = parseFloat(widthInput.value);
+                var height = parseFloat(heightInput.value);
+                if (widthInput.value.trim() === '' || isNaN(width)) {
+                    showError('يرجى إدخال العرض بشكل صحيح', [widthInput]);
+                    focusFirstError([widthInput]);
+                    return false;
+                }
+                if (heightInput.value.trim() === '' || isNaN(height)) {
+                    showError('يرجى إدخال الطول بشكل صحيح', [heightInput]);
+                    focusFirstError([heightInput]);
+                    return false;
+                }
+                if (width <= 0 || height <= 0) {
+                    showError('لا يسمح بالقيم السالبة أو الصفر', [widthInput, heightInput]);
+                    focusFirstError([widthInput]);
+                    return false;
+                }
+                return true;
+            }
+
+            function validateStep2() {
+                hideError();
+                var price = parseFloat(pricePerMeterInput.value);
+                if (pricePerMeterInput.value.trim() === '' || isNaN(price)) {
+                    showError('يرجى إدخال سعر المتر بشكل صحيح', [pricePerMeterInput]);
+                    focusFirstError([pricePerMeterInput]);
+                    return false;
+                }
+                if (price <= 0) {
+                    showError('سعر المتر يجب أن يكون موجباً', [pricePerMeterInput]);
+                    focusFirstError([pricePerMeterInput]);
+                    return false;
+                }
+                return true;
+            }
+
+            function goToStep(step) {
+                currentStep = step;
+                stepItems.forEach(function(item, i) {
+                    item.classList.remove('active', 'completed');
+                    if (i + 1 < step) item.classList.add('completed');
+                    if (i + 1 === step) item.classList.add('active');
+                });
+                panels.forEach(function(panel) {
+                    panel.classList.remove('active');
+                    if (parseInt(panel.getAttribute('data-panel')) === step) {
+                        panel.classList.add('active');
+                    }
+                });
+                navContainers.forEach(function(id, i) {
+                    var el = document.getElementById(id);
+                    if (el) el.style.display = (i + 1 === step) ? 'flex' : 'none';
+                });
+                hideError();
+            }
+
+            function calculate() {
+                if (!validateStep1() || !validateStep2()) return;
+                var width = parseFloat(widthInput.value);
+                var height = parseFloat(heightInput.value);
+                var pricePerMeter = parseFloat(pricePerMeterInput.value);
+                var areaCm2 = width * height;
+                var areaM2 = areaCm2 / 10000;
+                if (minOneMeterCheckbox.checked && areaM2 < 1) areaM2 = 1;
+                var finalPrice = Math.ceil(areaM2 * pricePerMeter);
+                hideError();
+                areaResult.textContent = areaM2.toFixed(2) + ' م²';
+                priceResult.textContent = finalPrice.toLocaleString('ar-SA') + ' ' + currencySelect.value;
+                goToStep(4);
+            }
+
+            document.getElementById('btnNext1').addEventListener('click', function() {
+                if (validateStep1()) goToStep(2);
+            });
+
+            document.getElementById('btnPrev2').addEventListener('click', function() {
+                goToStep(1);
+            });
+
+            document.getElementById('btnNext2').addEventListener('click', function() {
+                if (validateStep2()) goToStep(3);
+            });
+
+            document.getElementById('btnPrev3').addEventListener('click', function() {
+                goToStep(2);
+            });
+
+            document.getElementById('btnCalculate').addEventListener('click', function() {
+                calculate();
+            });
+
+            document.getElementById('btnNewCalc').addEventListener('click', function() {
+                goToStep(1);
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideError();
+                    if (document.activeElement && document.activeElement.blur) {
+                        document.activeElement.blur();
+                    }
+                }
+                if (e.key === 'Enter' && form.contains(document.activeElement)) {
+                    e.preventDefault();
+                    if (currentStep === 1 && validateStep1()) goToStep(2);
+                    else if (currentStep === 2 && validateStep2()) goToStep(3);
+                    else if (currentStep === 3) calculate();
+                    else if (currentStep === 4) goToStep(1);
+                }
+            });
+
+            navContainers.forEach(function(id, i) {
+                var el = document.getElementById(id);
+                if (el && i > 0) el.style.display = 'none';
+            });
+        })();
+    </script>
+</body>
+</html>
